@@ -1,0 +1,17 @@
+# Node
+node_modules/
+
+# Frontend
+frontend/node_modules/
+
+# Backend env
+backend/.env
+
+# Build output
+dist/
+
+# Mac
+.DS_Store
+
+# Editor
+.vscode/

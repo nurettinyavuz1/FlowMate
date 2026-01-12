@@ -1,0 +1,30 @@
+[
+  {
+    "email": "nurettinyavuz335@gmail.com",
+    "password": "$2b$10$MSHK1yPDaYU/P/eDt8oiiubSbWcMv41/UX4eM8qIo80vUrLzH.Rl6"
+  },
+  {
+    "email": "testuser@example.com",
+    "password": "$2b$10$chIQwTezU.TOCURqOIH2Le7JPKynrcgf5mR3ScnqN9CeBNQNMxSZ6"
+  },
+  {
+    "email": "mltest@flowmate.com",
+    "password": "$2b$10$mXnDEsykcug0NRmpby2njeA9tYOI6vz9qjB9As5tPrDcVDyAOhedK"
+  },
+  {
+    "email": "test@local",
+    "password": "$2b$10$HiGj.rJT4t2Qr8ar5NxgFe9uHDBrrLb5cYMEOcaAvG2VEsd/yX0O2"
+  },
+  {
+    "email": "test_debug@test.com",
+    "password": "$2b$10$SIpDQvKkzwlzQMUPeQHjsuyD3pOEu8dCl6p3bndtXPfZAeoSjLGFW"
+  },
+  {
+    "email": "autotest@local",
+    "password": "$2b$10$5fQzNkiLV89HBVj4j3nwm.SJcj6WHTKgzOzFKvIV9uM4H1NHbOFLC"
+  },
+  {
+    "email": "autotest2@local",
+    "password": "$2b$10$5HF7rnOIArhTkr7xHpPAK.4bMwUkF1ohbVu0PZdSLdmbhRiZpaCg6"
+  }
+]

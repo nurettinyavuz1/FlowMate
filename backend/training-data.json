@@ -1,0 +1,674 @@
+[
+    {
+        "text": "bugün çok mutluyum",
+        "label": "mutlu"
+    },
+    {
+        "text": "kendimi harika hissediyorum",
+        "label": "mutlu"
+    },
+    {
+        "text": "her şey çok güzel gidiyor",
+        "label": "mutlu"
+    },
+    {
+        "text": "muhteşem bir gün",
+        "label": "mutlu"
+    },
+    {
+        "text": "çok sevinçliyim",
+        "label": "mutlu"
+    },
+    {
+        "text": "hayat güzel",
+        "label": "mutlu"
+    },
+    {
+        "text": "enerjik hissediyorum",
+        "label": "mutlu"
+    },
+    {
+        "text": "keyifli bir gün geçiriyorum",
+        "label": "mutlu"
+    },
+    {
+        "text": "mükemmel hissediyorum",
+        "label": "mutlu"
+    },
+    {
+        "text": "neşeliyim bugün",
+        "label": "mutlu"
+    },
+    {
+        "text": "huzurlu ve rahatım",
+        "label": "mutlu"
+    },
+    {
+        "text": "süper bir gün",
+        "label": "mutlu"
+    },
+    {
+        "text": "şahane hissediyorum",
+        "label": "mutlu"
+    },
+    {
+        "text": "çok iyi hissediyorum",
+        "label": "mutlu"
+    },
+    {
+        "text": "memnunum hayatımdan",
+        "label": "mutlu"
+    },
+    {
+        "text": "başarılı bir gün geçirdim",
+        "label": "mutlu"
+    },
+    {
+        "text": "sevindim buna",
+        "label": "mutlu"
+    },
+    {
+        "text": "güzel haberler aldım",
+        "label": "mutlu"
+    },
+    {
+        "text": "coşkuluyum",
+        "label": "mutlu"
+    },
+    {
+        "text": "mutlu mesut",
+        "label": "mutlu"
+    },
+    {
+        "text": "heyecanlıyım yarın için",
+        "label": "mutlu"
+    },
+    {
+        "text": "umutluyum gelecek için",
+        "label": "mutlu"
+    },
+    {
+        "text": "minnettar hissediyorum",
+        "label": "mutlu"
+    },
+    {
+        "text": "şanslıyım",
+        "label": "mutlu"
+    },
+    {
+        "text": "güzel duygular içindeyim",
+        "label": "mutlu"
+    },
+    {
+        "text": "tatmin oldum",
+        "label": "mutlu"
+    },
+    {
+        "text": "enfes bir his",
+        "label": "mutlu"
+    },
+    {
+        "text": "gülümsüyorum",
+        "label": "mutlu"
+    },
+    {
+        "text": "teşekkür ederim hayata",
+        "label": "mutlu"
+    },
+    {
+        "text": "pozitifim",
+        "label": "mutlu"
+    },
+    {
+        "text": "iyiyim gayet",
+        "label": "mutlu"
+    },
+    {
+        "text": "güzel bir ruh halindeyim",
+        "label": "mutlu"
+    },
+    {
+        "text": "harika bir sabah",
+        "label": "mutlu"
+    },
+    {
+        "text": "bugün şanslı hissediyorum",
+        "label": "mutlu"
+    },
+    {
+        "text": "kendimi iyi hissediyorum",
+        "label": "mutlu"
+    },
+    {
+        "text": "mutluluk doluyum",
+        "label": "mutlu"
+    },
+    {
+        "text": "keyif içindeyim",
+        "label": "mutlu"
+    },
+    {
+        "text": "rahat ve huzurluyum",
+        "label": "mutlu"
+    },
+    {
+        "text": "memnuniyet verici",
+        "label": "mutlu"
+    },
+    {
+        "text": "efsane gidiyor",
+        "label": "mutlu"
+    },
+    {
+        "text": "kendimi kötü hissediyorum",
+        "label": "mutsuz"
+    },
+    {
+        "text": "mutsuzum bugün",
+        "label": "mutsuz"
+    },
+    {
+        "text": "üzgünüm",
+        "label": "mutsuz"
+    },
+    {
+        "text": "çok kötüyüm",
+        "label": "mutsuz"
+    },
+    {
+        "text": "depresif hissediyorum",
+        "label": "mutsuz"
+    },
+    {
+        "text": "hüzünlüyüm",
+        "label": "mutsuz"
+    },
+    {
+        "text": "berbat bir gün",
+        "label": "mutsuz"
+    },
+    {
+        "text": "sinirli ve stresli",
+        "label": "mutsuz"
+    },
+    {
+        "text": "yorgunum ve bitkinim",
+        "label": "mutsuz"
+    },
+    {
+        "text": "moralim bozuk",
+        "label": "mutsuz"
+    },
+    {
+        "text": "ağlamak istiyorum",
+        "label": "mutsuz"
+    },
+    {
+        "text": "umutsuz hissediyorum",
+        "label": "mutsuz"
+    },
+    {
+        "text": "çaresizim",
+        "label": "mutsuz"
+    },
+    {
+        "text": "bıktım her şeyden",
+        "label": "mutsuz"
+    },
+    {
+        "text": "sıkıldım",
+        "label": "mutsuz"
+    },
+    {
+        "text": "bunaldım",
+        "label": "mutsuz"
+    },
+    {
+        "text": "endişeliyim",
+        "label": "mutsuz"
+    },
+    {
+        "text": "kaygılıyım",
+        "label": "mutsuz"
+    },
+    {
+        "text": "korku içindeyim",
+        "label": "mutsuz"
+    },
+    {
+        "text": "kızgınım",
+        "label": "mutsuz"
+    },
+    {
+        "text": "hayal kırıklığına uğradım",
+        "label": "mutsuz"
+    },
+    {
+        "text": "yalnız hissediyorum",
+        "label": "mutsuz"
+    },
+    {
+        "text": "acı çekiyorum",
+        "label": "mutsuz"
+    },
+    {
+        "text": "korkunç hissediyorum",
+        "label": "mutsuz"
+    },
+    {
+        "text": "stres altındayım",
+        "label": "mutsuz"
+    },
+    {
+        "text": "öfkeliyim",
+        "label": "mutsuz"
+    },
+    {
+        "text": "çökkün hissediyorum",
+        "label": "mutsuz"
+    },
+    {
+        "text": "terk edilmiş gibi hissediyorum",
+        "label": "mutsuz"
+    },
+    {
+        "text": "bezgin ve yorgunum",
+        "label": "mutsuz"
+    },
+    {
+        "text": "fenayım",
+        "label": "mutsuz"
+    },
+    {
+        "text": "hastayım",
+        "label": "mutsuz"
+    },
+    {
+        "text": "rezalet bir gün",
+        "label": "mutsuz"
+    },
+    {
+        "text": "kötü haberler aldım",
+        "label": "mutsuz"
+    },
+    {
+        "text": "olumsuz düşünceler içindeyim",
+        "label": "mutsuz"
+    },
+    {
+        "text": "moral çöküntüsü yaşıyorum",
+        "label": "mutsuz"
+    },
+    {
+        "text": "negatif hissediyorum",
+        "label": "mutsuz"
+    },
+    {
+        "text": "sinirlendim",
+        "label": "mutsuz"
+    },
+    {
+        "text": "canım sıkkın",
+        "label": "mutsuz"
+    },
+    {
+        "text": "keyfim yok",
+        "label": "mutsuz"
+    },
+    {
+        "text": "mutsuzluk içindeyim",
+        "label": "mutsuz"
+    },
+    {
+        "text": "fena değilim",
+        "label": "nötr"
+    },
+    {
+        "text": "normal hissediyorum",
+        "label": "nötr"
+    },
+    {
+        "text": "şöyle böyle",
+        "label": "nötr"
+    },
+    {
+        "text": "idare eder",
+        "label": "nötr"
+    },
+    {
+        "text": "eh işte",
+        "label": "nötr"
+    },
+    {
+        "text": "orta halli",
+        "label": "nötr"
+    },
+    {
+        "text": "nötr hissediyorum",
+        "label": "nötr"
+    },
+    {
+        "text": "bilmiyorum nasıl hissediyorum",
+        "label": "nötr"
+    },
+    {
+        "text": "belirsiz",
+        "label": "nötr"
+    },
+    {
+        "text": "kararsızım",
+        "label": "nötr"
+    },
+    {
+        "text": "durgun bir gün",
+        "label": "nötr"
+    },
+    {
+        "text": "ne iyi ne kötü",
+        "label": "nötr"
+    },
+    {
+        "text": "tamam sayılır",
+        "label": "nötr"
+    },
+    {
+        "text": "hallederim",
+        "label": "nötr"
+    },
+    {
+        "text": "olağan bir gün",
+        "label": "nötr"
+    },
+    {
+        "text": "sıradan hissediyorum",
+        "label": "nötr"
+    },
+    {
+        "text": "standart",
+        "label": "nötr"
+    },
+    {
+        "text": "vasat",
+        "label": "nötr"
+    },
+    {
+        "text": "ortanın altında değil",
+        "label": "nötr"
+    },
+    {
+        "text": "dengeli hissediyorum",
+        "label": "nötr"
+    },
+    {
+        "text": "sakin bir gün",
+        "label": "nötr"
+    },
+    {
+        "text": "dingin hissediyorum",
+        "label": "nötr"
+    },
+    {
+        "text": "çok da bir şey yok",
+        "label": "nötr"
+    },
+    {
+        "text": "alışılmış bir gün",
+        "label": "nötr"
+    },
+    {
+        "text": "rutin devam ediyor",
+        "label": "nötr"
+    },
+    {
+        "text": "pek bir değişiklik yok",
+        "label": "nötr"
+    },
+    {
+        "text": "beklentim yok",
+        "label": "nötr"
+    },
+    {
+        "text": "tarafsız hissediyorum",
+        "label": "nötr"
+    },
+    {
+        "text": "orta düzey",
+        "label": "nötr"
+    },
+    {
+        "text": "hadi bakalım",
+        "label": "nötr"
+    },
+    {
+        "text": "odaklıyım bugün",
+        "label": "üretken"
+    },
+    {
+        "text": "konsantreyim",
+        "label": "üretken"
+    },
+    {
+        "text": "motive hissediyorum",
+        "label": "üretken"
+    },
+    {
+        "text": "çalışmaya hazırım",
+        "label": "üretken"
+    },
+    {
+        "text": "üretken hissediyorum",
+        "label": "üretken"
+    },
+    {
+        "text": "verimli bir gün",
+        "label": "üretken"
+    },
+    {
+        "text": "hevesliyim",
+        "label": "üretken"
+    },
+    {
+        "text": "azimli hissediyorum",
+        "label": "üretken"
+    },
+    {
+        "text": "kararlıyım",
+        "label": "üretken"
+    },
+    {
+        "text": "dinamik ve aktif",
+        "label": "üretken"
+    },
+    {
+        "text": "zinde hissediyorum",
+        "label": "üretken"
+    },
+    {
+        "text": "fit ve hazır",
+        "label": "üretken"
+    },
+    {
+        "text": "konsantrasyonum yüksek",
+        "label": "üretken"
+    },
+    {
+        "text": "çalışkan modundayım",
+        "label": "üretken"
+    },
+    {
+        "text": "hedefe odaklıyım",
+        "label": "üretken"
+    },
+    {
+        "text": "projeye odaklandım",
+        "label": "üretken"
+    },
+    {
+        "text": "iş modundayım",
+        "label": "üretken"
+    },
+    {
+        "text": "üretim modundayım",
+        "label": "üretken"
+    },
+    {
+        "text": "aktif hissediyorum",
+        "label": "üretken"
+    },
+    {
+        "text": "canlı ve enerjik",
+        "label": "üretken"
+    },
+    {
+        "text": "motivasyonum yüksek",
+        "label": "üretken"
+    },
+    {
+        "text": "hedeflerime ulaşacağım",
+        "label": "üretken"
+    },
+    {
+        "text": "çok çalışkan hissediyorum",
+        "label": "üretken"
+    },
+    {
+        "text": "bugün çok iş yapacağım",
+        "label": "üretken"
+    },
+    {
+        "text": "konsantre oldum",
+        "label": "üretken"
+    },
+    {
+        "text": "dikkatim tam",
+        "label": "üretken"
+    },
+    {
+        "text": "odağım yerinde",
+        "label": "üretken"
+    },
+    {
+        "text": "motive oldum",
+        "label": "üretken"
+    },
+    {
+        "text": "hazırım her şeye",
+        "label": "üretken"
+    },
+    {
+        "text": "verimlilik modunda",
+        "label": "üretken"
+    },
+    {
+        "text": "bugün çok mutluyum ve harika",
+        "label": "mutlu"
+    },
+    {
+        "text": "kendimi çok kötü ve mutsuz hissediyorum",
+        "label": "mutsuz"
+    },
+    {
+        "text": "normal bir gün geçiriyorum fena değil",
+        "label": "nötr"
+    },
+    {
+        "text": "çok odaklıyım ve motive oldum",
+        "label": "üretken"
+    },
+    {
+        "text": "sevinç ve mutluluk doluyum",
+        "label": "mutlu"
+    },
+    {
+        "text": "üzüntü ve stres içindeyim",
+        "label": "mutsuz"
+    },
+    {
+        "text": "sakin ve dengeli hissediyorum",
+        "label": "nötr"
+    },
+    {
+        "text": "hevesli ve kararlı çalışıyorum",
+        "label": "üretken"
+    },
+    {
+        "text": "mükemmel bir gün geçiriyorum süper",
+        "label": "mutlu"
+    },
+    {
+        "text": "berbat ve korkunç hissediyorum",
+        "label": "mutsuz"
+    },
+    {
+        "text": "idare eder şöyle böyle",
+        "label": "nötr"
+    },
+    {
+        "text": "azimli ve hedef odaklı çalışıyorum",
+        "label": "üretken"
+    },
+    {
+        "text": "güzel ve keyifli bir gün",
+        "label": "mutlu"
+    },
+    {
+        "text": "sinirli ve kızgın hissediyorum",
+        "label": "mutsuz"
+    },
+    {
+        "text": "tamam sayılır pek iyi değil",
+        "label": "nötr"
+    },
+    {
+        "text": "verimli ve üretken modundayım",
+        "label": "üretken"
+    },
+    {
+        "text": "harika hissediyorum her şey süper",
+        "label": "mutlu"
+    },
+    {
+        "text": "depresif ve umutsuz hissediyorum",
+        "label": "mutsuz"
+    },
+    {
+        "text": "ne iyi ne kötü ortalama",
+        "label": "nötr"
+    },
+    {
+        "text": "konsantre ve aktif çalışıyorum",
+        "label": "üretken"
+    },
+    {
+        "text": "neşeli ve coşkuluyum",
+        "label": "mutlu"
+    },
+    {
+        "text": "endişeli ve kaygılıyım",
+        "label": "mutsuz"
+    },
+    {
+        "text": "sıradan ve olağan",
+        "label": "nötr"
+    },
+    {
+        "text": "motivasyonum tam ve hazırım",
+        "label": "üretken"
+    },
+    {
+        "text": "huzurlu ve tatmin olmuş",
+        "label": "mutlu"
+    },
+    {
+        "text": "yalnız ve terk edilmiş",
+        "label": "mutsuz"
+    },
+    {
+        "text": "rutin günlük hayat",
+        "label": "nötr"
+    },
+    {
+        "text": "dinamik ve çalışkan",
+        "label": "üretken"
+    }
+]

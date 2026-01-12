@@ -1,0 +1,36 @@
+.container {
+  padding: 40px;
+  font-family: Arial, sans-serif;
+}
+
+.inputBlock {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  max-width: 300px;
+}
+
+input {
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: black;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.result {
+  margin-top: 25px;
+  background: #f4f4f4;
+  padding: 15px;
+  border-radius: 6px;
+  white-space: pre-wrap;
+}

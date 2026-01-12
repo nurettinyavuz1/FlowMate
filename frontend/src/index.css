@@ -1,0 +1,643 @@
+/* 🎨 THEME SYSTEM - LIGHT / DARK */
+
+/* Light mode root */
+:root {
+  --fm-bg: #f6f7ff;
+  --fm-card: #ffffff;
+  --fm-text: #1a1a1a;
+  --fm-subtext: #444;
+  --fm-accent: #6b75ff;
+}
+
+/* Dark mode root */
+.dark-mode {
+  --fm-bg: #0d1128;
+  --fm-card: #1a2040;
+  --fm-text: #e4e7ff;
+  --fm-subtext: #9aa3ff;
+  --fm-accent: #7f8cff;
+}
+
+/* Light mode root (explicit) */
+.light-mode {
+  --fm-bg: #f6f7ff;
+  --fm-card: #ffffff;
+  --fm-text: #1a1a1a;
+  --fm-subtext: #444;
+  --fm-accent: #6b75ff;
+}
+
+/* Tema değişiminin body’ye uygulanması */
+body {
+  background: var(--fm-bg);
+  color: var(--fm-text);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    -apple-system, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #202942, #050711 55%, #020309);
+  color: #f5f5f7;
+}
+
+/* ROOT CONTAINER */
+.fm-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.5s ease-out; /* 🎬 Sayfa giriş animasyonu */
+}
+
+/* KART */
+.fm-card {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(15, 17, 32, 0.92);
+  border-radius: 24px;
+  padding: 28px 24px 24px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(120, 120, 180, 0.35);
+  backdrop-filter: blur(18px);
+  animation: cardPop 0.55s cubic-bezier(0.22, 1, 0.36, 1); /* 🎬 Kart pop animasyonu */
+}
+
+.fm-header {
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.fm-title {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 0.03em;
+}
+
+.fm-subtitle {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #c2c7ff;
+  opacity: 0.85;
+}
+
+.fm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.fm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fm-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e5e7ff;
+}
+
+.fm-input {
+  border-radius: 10px;
+  border: 1px solid rgba(120, 120, 180, 0.5);
+  background: rgba(7, 10, 25, 0.9);
+  color: #f5f5f7;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+    background 0.15s ease, transform 0.05s ease;
+}
+
+.fm-input::placeholder {
+  color: rgba(200, 205, 255, 0.5);
+}
+
+.fm-input:focus {
+  border-color: #6b8bff;
+  box-shadow: 0 0 0 3px rgba(107, 139, 255, 0.35); /* 🎬 Input glow */
+  background: rgba(10, 13, 30, 1);
+  transform: translateY(-1px);
+}
+
+.fm-help {
+  margin: 0;
+  font-size: 11px;
+  color: rgba(180, 185, 240, 0.8);
+}
+
+/* BUTTON */
+.fm-button {
+  margin-top: 4px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 999px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  background: linear-gradient(135deg, #5563ff, #7b5cff);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 14px 35px rgba(70, 90, 255, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease; /* 🎬 Animasyon */
+}
+
+.fm-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(70, 90, 255, 0.65);
+  filter: brightness(1.06);
+}
+
+.fm-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.fm-button:disabled {
+  opacity: 0.7;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* OUTPUT */
+.fm-output {
+  margin-top: 12px;
+}
+
+.fm-error {
+  margin: 0 0 10px;
+  color: #ff9f9f;
+  font-size: 13px;
+}
+
+/* LOADING */
+.fm-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #d5d9ff;
+}
+
+.fm-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid rgba(150, 160, 255, 0.3);
+  border-top-color: #9fa8ff;
+  animation: fm-spin 0.7s linear infinite;
+}
+
+@keyframes fm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* PLAN CARD */
+.fm-plan-card {
+  margin-top: 6px;
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: rgba(18, 23, 55, 0.9);
+  border: 1px solid rgba(110, 130, 255, 0.4);
+  animation: slideUp 0.45s ease-out; /* 🎬 Plan animasyonu */
+}
+
+.fm-plan-title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e5e7ff;
+}
+
+.fm-plan-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  color: #d6dafc;
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .fm-card {
+    padding: 20px 16px 18px;
+    border-radius: 20px;
+  }
+
+  .fm-title {
+    font-size: 22px;
+  }
+}
+
+/* CHIPS */
+.fm-energy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  gap: 10px;
+}
+
+.fm-energy-value {
+  font-size: 12px;
+  color: rgba(210, 215, 255, 0.9);
+}
+
+.fm-energy-presets,
+.fm-mood-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.fm-chip {
+  border-radius: 999px;
+  border: 1px solid rgba(130, 140, 230, 0.6);
+  background: rgba(13, 17, 40, 0.9);
+  color: #e5e7ff;
+  font-size: 11px;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease,
+    transform 0.05s ease, box-shadow 0.15s ease, color 0.12s ease;
+}
+
+.fm-chip:hover {
+  background: rgba(40, 52, 130, 0.95);
+  border-color: rgba(150, 170, 255, 0.9);
+  transform: translateY(-0.5px);
+  box-shadow: 0 8px 18px rgba(40, 52, 130, 0.7);
+}
+
+.fm-chip-active {
+  background: linear-gradient(135deg, #5563ff, #7b5cff);
+  border-color: rgba(200, 210, 255, 0.95);
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(70, 90, 255, 0.8);
+}
+
+.fm-input-range {
+  padding: 0;
+  cursor: pointer;
+}
+
+/* =============================== */
+/* 🎬 ANIMASYONLAR - EKLENEN KISIM */
+/* =============================== */
+
+/* Sayfa fade-in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Kart pop */
+@keyframes cardPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Plan kartı slide */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ⚡ ENERGY SLIDER ANIMATIONS */
+.fm-input-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, #5563ff, #7b5cff);
+  border-radius: 8px;
+  outline: none;
+  transition: background 0.3s ease;
+}
+
+.fm-input-range:hover {
+  background: linear-gradient(90deg, #6b75ff, #8e6cff);
+}
+
+.fm-input-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--fm-accent);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(70, 90, 255, 0.4);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.fm-input-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.fm-input-range::-webkit-slider-thumb:active {
+  transform: scale(0.95);
+  background: var(--fm-accent);
+}
+/* 😊 MOOD CHIP ANIMATIONS */
+.fm-chip {
+  transition: background 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+}
+
+.fm-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(100, 120, 255, 0.4);
+}
+
+.fm-chip:active {
+  transform: scale(0.94);
+}
+
+.fm-chip-active {
+  animation: chipPop 0.25s ease;
+}
+
+@keyframes chipPop {
+  0% {
+    transform: scale(0.85);
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+/* 💾 BUTTON MICRO INTERACTION */
+.fm-save-btn,
+.fm-delete-btn {
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fm-save-btn:hover,
+.fm-delete-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(80, 90, 255, 0.35);
+}
+
+.fm-save-btn:active,
+.fm-delete-btn:active {
+  transform: scale(0.96);
+}
+/* ===========================
+   💬 CHATBOT FLOATING BUTTON
+   =========================== */
+
+.chat-toggle-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--fm-accent);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 26px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  transition: transform 0.2s ease, background 0.2s ease;
+  z-index: 999;
+}
+
+.chat-toggle-btn:hover {
+  transform: scale(1.08);
+  background: #5b64ff;
+}
+
+/* ===========================
+   💬 CHAT WINDOW
+   =========================== */
+
+.chat-window {
+  position: fixed;
+  bottom: 100px;
+  right: 24px;
+  width: 320px;
+  height: 420px;
+  background: var(--fm-card);
+  border: 1px solid var(--fm-accent);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+  animation: popup 0.25s ease both;
+  z-index: 999;
+}
+
+@keyframes popup {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.chat-header {
+  background: var(--fm-accent);
+  color: #fff;
+  padding: 12px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-msg {
+  max-width: 85%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.chat-user {
+  align-self: flex-end;
+  background: var(--fm-accent);
+  color: #fff;
+}
+
+.chat-bot {
+  align-self: flex-start;
+  background: rgba(150, 160, 255, 0.15);
+  color: var(--fm-text);
+}
+
+.chat-input-area {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid rgba(120, 120, 180, 0.3);
+  background: var(--fm-card);
+}
+
+.chat-input-area input {
+  flex: 1;
+  border-radius: 10px;
+  border: 1px solid rgba(120,120,180,0.5);
+  padding: 8px;
+  background: transparent;
+  color: var(--fm-text);
+}
+
+.chat-input-area button {
+  margin-left: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  background: var(--fm-accent);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+/* -------------------- CHATBOT UI -------------------- */
+.chat-toggle-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 150, 255, 0.5);
+  background: var(--fm-card);
+  color: var(--fm-text);
+  cursor: pointer;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+  z-index: 9999;
+}
+
+.chat-window {
+  position: fixed;
+  right: 18px;
+  bottom: 84px;
+  width: min(360px, calc(100vw - 36px));
+  height: 460px;
+  border-radius: 16px;
+  background: var(--fm-card);
+  border: 1px solid rgba(140, 150, 255, 0.4);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  padding: 12px 14px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--fm-text);
+  border-bottom: 1px solid rgba(140, 150, 255, 0.25);
+}
+
+.chat-body {
+  flex: 1;
+  padding: 12px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-msg {
+  max-width: 85%;
+  padding: 10px 11px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  border: 1px solid rgba(140, 150, 255, 0.18);
+}
+
+.chat-bot {
+  align-self: flex-start;
+  background: rgba(120, 130, 255, 0.12);
+  color: var(--fm-text);
+}
+
+.chat-user {
+  align-self: flex-end;
+  background: rgba(100, 200, 170, 0.14);
+  color: var(--fm-text);
+}
+
+.chat-input-area {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid rgba(140, 150, 255, 0.25);
+}
+
+.chat-input-area input {
+  flex: 1;
+  border-radius: 12px;
+  border: 1px solid rgba(140, 150, 255, 0.35);
+  background: transparent;
+  color: var(--fm-text);
+  padding: 10px 10px;
+  outline: none;
+}
+
+.chat-input-area button {
+  border-radius: 12px;
+  border: 1px solid rgba(140, 150, 255, 0.45);
+  background: var(--fm-accent);
+  color: #fff;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
