@@ -1,0 +1,116 @@
+/* ==========================================
+   MOOD TREND CHART - PREMIUM STYLES
+   ========================================== */
+
+.mood-trend-card {
+    background: linear-gradient(135deg, rgba(15, 19, 40, 0.9), rgba(22, 27, 58, 0.85));
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    border-radius: 20px;
+    padding: 24px;
+    margin-top: 20px;
+}
+
+.mood-trend-card.empty {
+    text-align: center;
+    padding: 40px 24px;
+    color: #7c86b0;
+}
+
+.mood-trend-empty-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+/* Header */
+.mood-trend-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.mood-trend-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #e5e7eb;
+}
+
+.mood-trend-title h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.mood-trend-title svg {
+    color: #6366f1;
+}
+
+.mood-trend-summary {
+    display: flex;
+    gap: 14px;
+}
+
+.trend-stat {
+    font-size: 13px;
+    color: #9ca3c4;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 4px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.trend-stat strong {
+    color: #e5e7eb;
+    text-transform: capitalize;
+}
+
+/* Chart area */
+.mood-trend-chart-area {
+    height: 280px;
+    position: relative;
+}
+
+/* Footer */
+.mood-trend-footer {
+    display: flex;
+    gap: 20px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    flex-wrap: wrap;
+}
+
+.trend-footer-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #7c86b0;
+}
+
+.trend-footer-item svg {
+    color: #6366f1;
+}
+
+.trend-footer-item strong {
+    color: #c5caeb;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .mood-trend-card {
+        padding: 18px 16px;
+    }
+
+    .mood-trend-chart-area {
+        height: 220px;
+    }
+
+    .mood-trend-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

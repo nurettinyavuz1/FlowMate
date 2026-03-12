@@ -1,0 +1,136 @@
+/* ==========================================
+   PERSONAL INSIGHTS STYLES
+   Kişisel analiz kartları
+   ========================================== */
+
+.personal-insights {
+    background: rgba(26, 32, 64, 0.8);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 20px;
+    padding: 24px;
+}
+
+.personal-insights.empty {
+    text-align: center;
+    padding: 40px 24px;
+}
+
+.insights-empty-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.personal-insights.empty p {
+    color: #7a82a6;
+    font-size: 14px;
+    margin: 0;
+}
+
+.insights-header {
+    margin-bottom: 20px;
+}
+
+.insights-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #e4e7ff;
+    margin: 0;
+}
+
+/* Insights Grid */
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.insight-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.1);
+    border-radius: 14px;
+    transition: all 0.2s ease;
+}
+
+.insight-card:hover {
+    background: rgba(139, 92, 246, 0.1);
+    border-color: rgba(139, 92, 246, 0.2);
+    transform: translateY(-2px);
+}
+
+.insight-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.insight-icon.day {
+    background: linear-gradient(135deg, rgba(74, 222, 128, 0.2), rgba(34, 197, 94, 0.1));
+    color: #4ade80;
+}
+
+.insight-icon.time {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(234, 179, 8, 0.1));
+    color: #fbbf24;
+}
+
+.insight-icon.weekly {
+    background: linear-gradient(135deg, rgba(129, 140, 248, 0.2), rgba(139, 92, 246, 0.1));
+    color: #818cf8;
+}
+
+.insight-icon.energy {
+    background: linear-gradient(135deg, rgba(251, 146, 60, 0.2), rgba(234, 88, 12, 0.1));
+    color: #fb923c;
+}
+
+.insight-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.insight-value {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    color: #e4e7ff;
+    text-transform: capitalize;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.insight-label {
+    display: block;
+    font-size: 11px;
+    color: #7a82a6;
+    margin-top: 2px;
+}
+
+.insight-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    background: rgba(139, 92, 246, 0.15);
+    color: #a5b4fc;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.insight-badge.energy-badge {
+    background: rgba(251, 146, 60, 0.15);
+    color: #fb923c;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+}

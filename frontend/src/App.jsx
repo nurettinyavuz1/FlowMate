@@ -1,194 +1,350 @@
-import { useState, useEffect } from "react";
-import EnergyInput from "./components/EnergyInput";
-import MoodInput from "./components/MoodInput";
-import GenerateButton from "./components/GenerateButton";
-import PlanOutput from "./components/PlanOutput";
-import { getPlan } from "./api/flowmate";
-import Chatbot from "./components/Chatbot.clean"; // ← using cleaned chat component
+/**
+ * FlowMate - Profesyonel Versiyon
+ * React Router ile çoklu sayfa yapısı
+ */
 
-export default function App() {
-  const [theme, setTheme] = useState("light");
+import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 
-  useEffect(() => {
-    const saved = localStorage.getItem("flowmate-theme");
-    if (saved) setTheme(saved);
-  }, []);
+// Pages
+import React, { Suspense } from 'react';
+const LandingPage = React.lazy(() => import('./pages/LandingPage'));
+const Dashboard = React.lazy(() => import('./pages/Dashboard'));
+const Profile = React.lazy(() => import('./pages/Profile'));
+const PlanCreator = React.lazy(() => import('./pages/PlanCreator'));
+const PlanHistory = React.lazy(() => import('./pages/PlanHistory'));
 
-  useEffect(() => {
-    document.body.classList.remove("light-mode", "dark-mode");
-    document.body.classList.add(`${theme}-mode`);
-    localStorage.setItem("flowmate-theme", theme);
-  }, [theme]);
+// Components
+import Chatbot from './components/Chatbot.clean.jsx';
+import PWAInstallPrompt from './components/PWAInstallPrompt.jsx';
+import Navbar from './components/Navbar';
+import Toast from './components/Toast';
+import OnboardingFlow from './components/OnboardingFlow';
 
-  const toggleTheme = () => setTheme((p) => (p === "light" ? "dark" : "light"));
+// Context
+import { ToastProvider } from './context/ToastContext';
+import { ThemeProvider } from './context/ThemeContext';
 
+// Services
+import syncService from './services/SyncService';
+
+// API
+import { getApiBase } from './config/api';
+
+// Styles
+import './App.css';
+
+/**
+ * Main App Content - Router içinde
+ */
+function AppContent() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // Auth state
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [authMode, setAuthMode] = useState("login");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [authLoading, setAuthLoading] = useState(false);
-  const [authError, setAuthError] = useState("");
+  const [user, setUser] = useState(null);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState(false);
 
+
+
+  // Auth form state
+  const [authMode, setAuthMode] = useState('login');
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [authLoading, setAuthLoading] = useState(false);
+  const [authError, setAuthError] = useState('');
+
+  // Initialize on mount
   useEffect(() => {
-    const token = localStorage.getItem("flowmate-token");
-    const savedEmail = localStorage.getItem("flowmate-email");
+
+    // Auth check - sync from localStorage
+    const token = localStorage.getItem('flowmate-token');
+    const savedEmail = localStorage.getItem('flowmate-email');
+    const savedName = localStorage.getItem('flowmate-name');
+    const hasSeenOnboarding = localStorage.getItem('flowmate-onboarding-completed');
+
     if (token) {
       setIsLoggedIn(true);
-      if (savedEmail) setEmail(savedEmail);
+      setEmail(savedEmail || '');
+      setUser({ name: savedName || savedEmail?.split('@')[0], email: savedEmail });
+
+      // Sync service'i başlat
+      syncService.startAutoSync();
+
+      // Onboarding gösterilmemişse göster
+      if (!hasSeenOnboarding) {
+        setShowOnboarding(true);
+      }
     }
+
+    // Mark auth check as complete
+    setAuthChecked(true);
   }, []);
+
+
 
   const handleAuthSubmit = async (e) => {
     e.preventDefault();
-    setAuthError("");
+    setAuthError('');
     setAuthLoading(true);
+
     try {
-      const apiBase = import.meta.env.VITE_API_URL || "http://localhost:4000";
-      const endpoint = authMode === "login" ? "/auth/login" : "/auth/register";
+      const apiBase = getApiBase();
+      const endpoint = authMode === 'login' ? '/auth/login' : '/auth/register';
+
+      const bodyData = authMode === 'register'
+        ? { name: fullName, email, password }
+        : { email, password };
+
       const res = await fetch(apiBase + endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyData)
       });
+
       const data = await res.json().catch(() => ({}));
+
       if (!res.ok) {
-        setAuthError(data.error || data.message || "İşlem başarısız.");
+        setAuthError(data.error || data.message || t('auth.authFailed'));
         return;
       }
-      if (data.token) localStorage.setItem("flowmate-token", data.token);
-      localStorage.setItem("flowmate-email", email);
-      setIsLoggedIn(true);
+
+      if (data.token) {
+        localStorage.setItem('flowmate-token', data.token);
+        localStorage.setItem('flowmate-email', email);
+        const userName = data.user?.name || fullName || email.split('@')[0];
+        localStorage.setItem('flowmate-name', userName);
+        setIsLoggedIn(true);
+        setUser({ name: userName, email: data.user?.email || email });
+        navigate('/app');
+      }
     } catch (err) {
-      console.error("Auth request error:", err);
-      const msg = err?.message ? `Sunucuya bağlanırken bir hata oluştu: ${err.message}` : "Sunucuya bağlanırken bir hata oluştu.";
-      setAuthError(msg);
+      console.error('Auth error:', err);
+      setAuthError(t('auth.serverError'));
     } finally {
       setAuthLoading(false);
     }
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("flowmate-token");
-    localStorage.removeItem("flowmate-email");
-    localStorage.removeItem("flowmate-saved-plan");
+    localStorage.removeItem('flowmate-token');
+    localStorage.removeItem('flowmate-email');
+    localStorage.removeItem('flowmate-saved-plan');
     setIsLoggedIn(false);
+    setUser(null);
+    navigate('/');
   };
 
-  const [energy, setEnergy] = useState("");
-  const [mood, setMood] = useState("");
-  const [plan, setPlan] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [mlAnalysis, setMlAnalysis] = useState(null);
-
-  const [savedPlan, setSavedPlan] = useState("");
-  useEffect(() => {
-    const s = localStorage.getItem("flowmate-saved-plan");
-    if (s) setSavedPlan(s);
-  }, []);
-
-  const saveTodayPlan = () => {
-    if (!plan) return;
-    localStorage.setItem("flowmate-saved-plan", plan);
-    setSavedPlan(plan);
-  };
-
-  const deleteSavedPlan = () => {
-    localStorage.removeItem("flowmate-saved-plan");
-    setSavedPlan("");
-  };
-
-  const handleGeneratePlan = async () => {
-    if (!energy || !mood) {
-      setError("Lütfen enerji seviyeni ve ruh halini gir.");
-      return;
-    }
-    setError("");
-    setLoading(true);
-    try {
-      const result = await getPlan(energy, mood);
-      setPlan(result.plan || result);
-      setMlAnalysis(result.ml_analysis || null);
-    } catch (err) {
-      console.error("Plan hatası:", err);
-      setError("Plan oluşturulurken hata oluştu.");
-    } finally {
-      setLoading(false);
+  // Landing page handler
+  const handleGetStarted = () => {
+    if (isLoggedIn) {
+      navigate('/app');
+    } else {
+      navigate('/login');
     }
   };
+
+  // Check if on landing page
+  const isLandingPage = location.pathname === '/';
+  const isAuthPage = location.pathname === '/login';
+
+  // Wait for initial auth check
+  if (!authChecked) {
+    return (
+      <div className="loading-screen">
+        <div className="loading-spinner"></div>
+        <p>{t('common.loading')}</p>
+      </div>
+    );
+  }
 
   return (
-    <div className="fm-root">
-      <div className="fm-card">
-        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12 }}>
-          <button onClick={toggleTheme} style={{ padding: "6px 10px", borderRadius: 999, border: "1px solid var(--fm-accent)", background: "var(--fm-card)", color: "var(--fm-text)" }}>
-            {theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode"}
-          </button>
-          {isLoggedIn && (
-            <button onClick={handleLogout} style={{ padding: "6px 10px", borderRadius: 999 }}>
-              Çıkış Yap
-            </button>
-          )}
-        </div>
+    <div className="app-container">
+      <PWAInstallPrompt />
 
-        <header className="fm-header">
-          <h1 className="fm-title">FlowMate</h1>
-          <p className="fm-subtitle">{isLoggedIn ? "Bugün ne yapmalıyım?" : "Devam etmek için giriş yap veya kayıt ol."}</p>
-        </header>
+      {/* Onboarding Flow */}
+      {showOnboarding && (
+        <OnboardingFlow
+          onComplete={() => {
+            setShowOnboarding(false);
+            navigate('/app');
+          }}
+          onClose={() => setShowOnboarding(false)}
+        />
+      )}
 
-        {!isLoggedIn ? (
-          <>
-            <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
-              <button onClick={() => setAuthMode("login")} style={{ flex: 1 }}>Giriş Yap</button>
-              <button onClick={() => setAuthMode("register")} style={{ flex: 1 }}>Kayıt Ol</button>
-            </div>
-            {authError && <p className="fm-error">{authError}</p>}
-            <form className="fm-form" onSubmit={handleAuthSubmit}>
-              <div className="fm-field">
-                <label className="fm-label">E-posta</label>
-                <input className="fm-input" type="email" value={email} onChange={(e)=>setEmail(e.target.value)} required placeholder="ornek@mail.com" />
-              </div>
-              <div className="fm-field">
-                <label className="fm-label">Şifre</label>
-                <input className="fm-input" type="password" value={password} onChange={(e)=>setPassword(e.target.value)} required placeholder="En az 6 karakter" />
-              </div>
-              <button className="fm-button" type="submit" disabled={authLoading}>{authLoading ? (authMode==="login"?"Giriş yapılıyor...":"Kayıt yapılıyor...") : (authMode==="login"?"Giriş Yap":"Kayıt Ol")}</button>
-            </form>
-          </>
-        ) : (
-          <>
-            <section className="fm-form">
-              <EnergyInput energy={energy} setEnergy={setEnergy} />
-              <MoodInput mood={mood} setMood={setMood} />
-              <GenerateButton generatePlan={handleGeneratePlan} loading={loading} />
-            </section>
-            <PlanOutput plan={plan} error={error} loading={loading} mlAnalysis={mlAnalysis} />
-            {plan && <button onClick={saveTodayPlan}>📅 Bugünün Planını Kaydet</button>}
-            {savedPlan && (
-              <div style={{ marginTop: 20 }}>
-                <h3>📦 Kaydedilmiş Plan</h3>
-                <div>
-                  {String(savedPlan).split(/\n+/).map((ln,i)=>{
-                    const clean = String(ln).replace(/^\s*(?:#{1,6}\s+|[-*]\s+|\d+\.\s+)/,"").replace(/\*\*/g,"");
-                    const timeRegex = /(\d{1,2}:\d{2}(?:\s*-\s*\d{1,2}:\d{2})?)/g;
-                    const parts = [];
-                    let lastIndex = 0; let match;
-                    while((match=timeRegex.exec(clean))!==null){
-                      if(match.index>lastIndex) parts.push({text:clean.slice(lastIndex,match.index),isTime:false});
-                      parts.push({text:match[0],isTime:true});
-                      lastIndex = match.index+match[0].length;
-                    }
-                    if(lastIndex<clean.length) parts.push({text:clean.slice(lastIndex),isTime:false});
-                    return (<div key={i} style={{marginBottom:8}}><span style={{display:'inline-block',width:8,height:8,background:'#7c3aed',borderRadius:8,marginRight:10}}/> <span>{parts.map((p,j)=>p.isTime?(<em key={j} style={{fontStyle:'italic'}}>{p.text}</em>):(<span key={j}>{p.text}</span>))}</span></div>)
-                  })}
-                </div>
-                <button onClick={deleteSavedPlan}>🗑 Kaydedilmiş Planı Sil</button>
-              </div>
-            )}
-            <Chatbot />
-          </>
-        )}
-      </div>
+      {/* Show Navbar on authenticated pages */}
+      {isLoggedIn && !isLandingPage && !isAuthPage && (
+        <Navbar
+          user={user}
+          onLogout={handleLogout}
+        />
+      )}
+
+      <Suspense fallback={<div className="loading-screen"><div className="loading-spinner"></div><p>{t('common.loading')}</p></div>}>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25, ease: 'easeInOut' }}
+          >
+            <Routes location={location}>
+              {/* Landing Page */}
+              <Route
+                path="/"
+                element={<LandingPage onGetStarted={handleGetStarted} />}
+              />
+
+              {/* Login/Register */}
+              <Route
+                path="/login"
+                element={
+                  isLoggedIn ? <Navigate to="/app" replace /> : (
+                    <div className="auth-page">
+                      <div className="fm-card auth-card">
+                        <header className="fm-header">
+                          <h1 className="fm-title">{t('auth.title')}</h1>
+                          <p className="fm-subtitle">{t('auth.subtitle')}</p>
+                        </header>
+
+                        <div className="auth-tabs">
+                          <button
+                            className={`auth-tab ${authMode === 'login' ? 'active' : ''}`}
+                            onClick={() => setAuthMode('login')}
+                          >
+                            {t('auth.login')}
+                          </button>
+                          <button
+                            className={`auth-tab ${authMode === 'register' ? 'active' : ''}`}
+                            onClick={() => setAuthMode('register')}
+                          >
+                            {t('auth.register')}
+                          </button>
+                        </div>
+
+                        {authError && <p className="fm-error">{authError}</p>}
+
+                        <form className="fm-form" onSubmit={handleAuthSubmit}>
+                          {/* İsim alanı - sadece kayıt modunda */}
+                          {authMode === 'register' && (
+                            <div className="fm-field">
+                              <label className="fm-label">{t('auth.fullName')}</label>
+                              <input
+                                className="fm-input"
+                                type="text"
+                                value={fullName}
+                                onChange={(e) => setFullName(e.target.value)}
+                                required
+                                placeholder={t('auth.fullNamePlaceholder')}
+                              />
+                            </div>
+                          )}
+                          <div className="fm-field">
+                            <label className="fm-label">{t('auth.email')}</label>
+                            <input
+                              className="fm-input"
+                              type="email"
+                              value={email}
+                              onChange={(e) => setEmail(e.target.value)}
+                              required
+                              placeholder={t('auth.emailPlaceholder')}
+                            />
+                          </div>
+                          <div className="fm-field">
+                            <label className="fm-label">{t('auth.password')}</label>
+                            <input
+                              className="fm-input"
+                              type="password"
+                              value={password}
+                              onChange={(e) => setPassword(e.target.value)}
+                              required
+                              placeholder={t('auth.passwordPlaceholder')}
+                            />
+                          </div>
+                          <button className="fm-button" type="submit" disabled={authLoading}>
+                            {authLoading
+                              ? (authMode === 'login' ? t('auth.loggingIn') : t('auth.registering'))
+                              : (authMode === 'login' ? t('auth.login') : t('auth.register'))
+                            }
+                          </button>
+                        </form>
+
+                        <button className="back-btn" onClick={() => navigate('/')}>
+                          {t('auth.backToHome')}
+                        </button>
+                      </div>
+                    </div>
+                  )
+                }
+              />
+
+              {/* Main App - Plan Creator */}
+              <Route
+                path="/app"
+                element={
+                  !isLoggedIn ? <Navigate to="/login" replace /> : (
+                    <>
+                      <PlanCreator />
+                      <Chatbot />
+                    </>
+                  )
+                }
+              />
+
+              {/* Dashboard */}
+              <Route
+                path="/dashboard"
+                element={
+                  !isLoggedIn ? <Navigate to="/login" replace /> : <Dashboard />
+                }
+              />
+
+              {/* Profile */}
+              <Route
+                path="/profile"
+                element={
+                  !isLoggedIn ? <Navigate to="/login" replace /> : <Profile onLogout={handleLogout} />
+                }
+              />
+
+              {/* Plan History */}
+              <Route
+                path="/history"
+                element={
+                  !isLoggedIn ? <Navigate to="/login" replace /> : <PlanHistory />
+                }
+              />
+
+              {/* Catch all */}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </motion.div>
+        </AnimatePresence>
+      </Suspense>
     </div>
+  );
+}
+
+/**
+ * App Wrapper with Router and Providers
+ */
+export default function App() {
+  return (
+    <BrowserRouter>
+      <ThemeProvider>
+        <ToastProvider>
+          <AppContent />
+          <Toast />
+        </ToastProvider>
+      </ThemeProvider>
+    </BrowserRouter>
   );
 }

@@ -1,0 +1,86 @@
+/* ==========================================
+   THEME CUSTOMIZER STYLES
+   ========================================== */
+
+.theme-customizer {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(107, 117, 255, 0.1);
+}
+
+.tc-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--fm-subtext);
+    margin-bottom: 14px;
+}
+
+.tc-label svg {
+    color: var(--fm-accent);
+}
+
+.tc-swatches {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.tc-swatch {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    padding: 3px;
+    transition: all 0.25s ease;
+}
+
+.tc-swatch-inner {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--swatch-color);
+    transition: transform 0.2s ease;
+}
+
+.tc-swatch:hover {
+    border-color: var(--swatch-color);
+    transform: translateY(-2px);
+}
+
+.tc-swatch:hover .tc-swatch-inner {
+    transform: scale(1.05);
+}
+
+.tc-swatch.active {
+    border-color: var(--swatch-color);
+    box-shadow: 0 0 16px var(--swatch-glow),
+        0 0 32px var(--swatch-glow);
+}
+
+.tc-check {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .tc-swatches {
+        gap: 10px;
+    }
+
+    .tc-swatch {
+        width: 34px;
+        height: 34px;
+    }
+}

@@ -26,5 +26,93 @@
   {
     "email": "autotest2@local",
     "password": "$2b$10$5HF7rnOIArhTkr7xHpPAK.4bMwUkF1ohbVu0PZdSLdmbhRiZpaCg6"
+  },
+  {
+    "id": "1770130159678",
+    "email": "nurettin.yavuz8585@hotmail.com",
+    "password": "R8h8449915",
+    "name": "",
+    "createdAt": "2026-02-03T14:49:19.678Z"
+  },
+  {
+    "id": "1770130437957",
+    "email": "test@example.com",
+    "password": "test123",
+    "name": "",
+    "createdAt": "2026-02-03T14:53:57.957Z"
+  },
+  {
+    "id": "1770149824050",
+    "email": "yavuz.ny17@gmail.com",
+    "password": "R8h8449915",
+    "name": "",
+    "createdAt": "2026-02-03T20:17:04.050Z"
+  },
+  {
+    "id": "1770152719401",
+    "email": "nurettin_yavuz@test.com",
+    "password": "123456",
+    "name": "Nurettin Yavuz",
+    "createdAt": "2026-02-03T21:05:19.401Z"
+  },
+  {
+    "id": "1770153113737",
+    "email": "nurettin_yavuz@test.comtest_yeni@test.com",
+    "password": "123456",
+    "name": "Test Kullan",
+    "createdAt": "2026-02-03T21:11:53.737Z"
+  },
+  {
+    "id": "1770153251422",
+    "email": "nurettin.ny1771@gmail.com",
+    "password": "R8h8449915",
+    "name": "Nurettin Yavuz",
+    "createdAt": "2026-02-03T21:14:11.422Z"
+  },
+  {
+    "id": "1770160244315",
+    "email": "testuser2026@test.comnurettin_yavuz@test.comtest_yeni@testuser2026@test.comtest.com",
+    "password": "test123456test123456",
+    "name": "Test UserTest User",
+    "createdAt": "2026-02-03T23:10:44.316Z"
+  },
+  {
+    "id": "1770161372298",
+    "email": "nurettinyavuz3355@gmail.com",
+    "password": "R8h8449915",
+    "name": "Nurettin Yavuz",
+    "createdAt": "2026-02-03T23:29:32.298Z"
+  },
+  {
+    "email": "test3@example.com",
+    "password": "$2b$10$wHv23D/BFjt/3j.ipe1nw.7LJOISxFDljS5ONkjmPaPB9/cUBg.Pe"
+  },
+  {
+    "id": "1770937652695",
+    "email": "flowmate.dev@test.local",
+    "password": "devpass123",
+    "name": "Dev User",
+    "createdAt": "2026-02-12T23:07:32.695Z"
+  },
+  {
+    "id": "1772217221234",
+    "email": "test@test.com",
+    "password": "test123456",
+    "name": "Test User",
+    "createdAt": "2026-02-27T18:33:41.234Z"
+  },
+  {
+    "id": "1773335716327",
+    "email": "nurettin1771@gmail.com",
+    "password": "Nurettin17",
+    "name": "Nurettin Yavuz",
+    "createdAt": "2026-03-12T17:15:16.327Z"
+  },
+  {
+    "id": "1773336803921",
+    "email": "nurettinyavuz3335@gmail.com",
+    "password": "R8h8449915",
+    "name": "Nurettin Yavuz",
+    "createdAt": "2026-03-12T17:33:23.921Z"
   }
 ]

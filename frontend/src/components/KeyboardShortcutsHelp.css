@@ -1,0 +1,430 @@
+/**
+ * KeyboardShortcutsHelp.css - Kısayol yardım paneli stilleri
+ */
+
+.shortcuts-help-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(4px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.shortcuts-help-panel {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border-radius: 12px;
+    max-width: 90vw;
+    max-height: 90vh;
+    width: 800px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px var(--color-shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.shortcuts-help-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-content h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-subtitle {
+    margin: 4px 0 0 0;
+    color: var(--color-textSecondary);
+    font-size: 14px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.header-actions button {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.header-actions button:hover {
+    background: var(--color-primary);
+    color: white;
+}
+
+.shortcuts-help-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.shortcuts-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: var(--color-text);
+}
+
+.shortcuts-search input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--color-text);
+    font-size: 14px;
+    outline: none;
+}
+
+.shortcuts-search input::placeholder {
+    color: var(--color-textSecondary);
+}
+
+.shortcuts-categories {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    color: var(--color-text);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.category-btn:hover {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+
+.category-btn.active {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+
+.category-count {
+    opacity: 0.8;
+    font-size: 11px;
+}
+
+.shortcuts-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.no-shortcuts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--color-textSecondary);
+}
+
+.no-shortcuts p {
+    margin: 8px 0;
+}
+
+.shortcuts-grid {
+    display: grid;
+    gap: 12px;
+}
+
+.shortcut-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    padding: 16px;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-items: center;
+}
+
+.shortcut-item:hover {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--color-shadow);
+}
+
+.shortcut-key kbd {
+    display: inline-block;
+    padding: 4px 8px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-text);
+    white-space: nowrap;
+}
+
+.shortcut-item:hover .shortcut-key kbd {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.3);
+    color: white;
+}
+
+.shortcut-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.shortcut-action {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--color-text);
+}
+
+.shortcut-description {
+    font-size: 12px;
+    color: var(--color-textSecondary);
+}
+
+.shortcut-item:hover .shortcut-description {
+    color: rgba(255,255,255,0.8);
+}
+
+.shortcut-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.shortcut-category {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--color-textSecondary);
+}
+
+.shortcut-global {
+    padding: 2px 6px;
+    background: var(--color-success);
+    color: white;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.shortcuts-stats {
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.shortcuts-stats h3 {
+    margin: 0 0 12px 0;
+    color: var(--color-text);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--color-surface);
+    border-radius: 6px;
+    border: 1px solid var(--color-border);
+}
+
+.stat-label {
+    color: var(--color-textSecondary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.stat-value {
+    color: var(--color-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.shortcuts-help-footer {
+    padding: 16px 20px;
+    background: var(--color-background);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.footer-info p {
+    margin: 4px 0;
+    color: var(--color-textSecondary);
+    font-size: 12px;
+}
+
+.footer-info kbd {
+    display: inline-block;
+    padding: 2px 6px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+/* Scrollbar styling */
+.shortcuts-help-panel ::-webkit-scrollbar {
+    width: 8px;
+}
+
+.shortcuts-help-panel ::-webkit-scrollbar-track {
+    background: var(--color-surface);
+}
+
+.shortcuts-help-panel ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 4px;
+}
+
+.shortcuts-help-panel ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-textSecondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .shortcuts-help-panel {
+        width: 95vw;
+        max-height: 95vh;
+    }
+    
+    .shortcuts-help-header {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+    
+    .header-actions {
+        justify-content: center;
+    }
+    
+    .shortcuts-categories {
+        justify-content: center;
+    }
+    
+    .shortcut-item {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        text-align: center;
+    }
+    
+    .shortcut-meta {
+        align-items: center;
+        flex-direction: row;
+        gap: 8px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Dark mode adjustments */
+[data-theme="dark"] .shortcut-item {
+    background: #1a1a1a;
+    border-color: #444;
+}
+
+[data-theme="dark"] .shortcut-item:hover {
+    background: #667eea;
+    border-color: #667eea;
+}
+
+[data-theme="dark"] .shortcut-key kbd {
+    background: #2d2d2d;
+    border-color: #444;
+}
+
+[data-theme="dark"] .category-btn {
+    background: #2d2d2d;
+    border-color: #444;
+}
+
+[data-theme="dark"] .category-btn:hover,
+[data-theme="dark"] .category-btn.active {
+    background: #667eea;
+    border-color: #667eea;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .shortcut-item {
+        border-width: 2px;
+    }
+    
+    .category-btn {
+        border-width: 2px;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .shortcut-item,
+    .category-btn,
+    .header-actions button {
+        transition: none;
+    }
+}

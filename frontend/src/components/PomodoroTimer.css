@@ -1,0 +1,310 @@
+/* ==========================================
+   POMODORO TIMER - PREMIUM STYLES
+   ========================================== */
+
+/* Overlay */
+.pomodoro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Modal */
+.pomodoro-modal {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    background: linear-gradient(135deg, #0f1328, #161b3a);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-radius: 28px;
+    padding: 32px 28px;
+    text-align: center;
+}
+
+/* Kapatma butonu */
+.pomodoro-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: #7c86b0;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+}
+
+.pomodoro-close:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+/* Aktivite bilgisi */
+.pomodoro-activity-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    text-align: left;
+}
+
+.pomodoro-act-emoji {
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.pomodoro-activity-info h4 {
+    margin: 0 0 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e5e7eb;
+}
+
+.pomodoro-act-time {
+    font-size: 12px;
+    color: #7c86b0;
+}
+
+.pomodoro-done-icon {
+    margin-left: auto;
+    color: #22c55e;
+    flex-shrink: 0;
+}
+
+/* Mod seçici */
+.pomodoro-modes {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 28px;
+}
+
+.pomodoro-mode-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: #9ca3c4;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.pomodoro-mode-btn.active {
+    color: #fff;
+    border-color: transparent;
+    font-weight: 600;
+}
+
+.pomodoro-mode-btn:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.08);
+    color: #e5e7eb;
+}
+
+/* Dairesel zamanlayıcı */
+.pomodoro-timer-wrapper {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 28px;
+}
+
+.pomodoro-ring {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.pomodoro-ring-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.06);
+}
+
+.pomodoro-ring-progress {
+    fill: none;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+.pomodoro-time-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -55%);
+    display: flex;
+    align-items: baseline;
+}
+
+.pomodoro-minutes,
+.pomodoro-seconds {
+    font-size: 48px;
+    font-weight: 700;
+    color: #e5e7eb;
+    font-variant-numeric: tabular-nums;
+}
+
+.pomodoro-separator {
+    font-size: 40px;
+    font-weight: 300;
+    color: #6366f1;
+    margin: 0 2px;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.pomodoro-mode-label {
+    position: absolute;
+    bottom: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Kontrol butonları */
+.pomodoro-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.pomodoro-ctrl-btn {
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, opacity 0.15s;
+}
+
+.pomodoro-ctrl-btn:hover {
+    transform: scale(1.1);
+}
+
+.pomodoro-ctrl-btn:active {
+    transform: scale(0.95);
+}
+
+.pomodoro-ctrl-btn.reset,
+.pomodoro-ctrl-btn.complete {
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #9ca3c4;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pomodoro-ctrl-btn.reset:hover {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.15);
+    border-color: rgba(245, 158, 11, 0.3);
+}
+
+.pomodoro-ctrl-btn.complete:hover {
+    color: #22c55e;
+    background: rgba(34, 197, 94, 0.15);
+    border-color: rgba(34, 197, 94, 0.3);
+}
+
+.pomodoro-ctrl-btn.complete:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.pomodoro-ctrl-btn.complete:disabled:hover {
+    transform: none;
+}
+
+.pomodoro-ctrl-btn.main {
+    width: 64px;
+    height: 64px;
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+}
+
+.pomodoro-ctrl-btn.main.pause {
+    box-shadow: 0 8px 24px rgba(239, 68, 68, 0.25);
+}
+
+/* Oturum sayacı */
+.pomodoro-sessions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.pomodoro-sessions-label {
+    font-size: 12px;
+    color: #7c86b0;
+}
+
+.pomodoro-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.pomodoro-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: background 0.3s;
+}
+
+.pomodoro-dot.filled {
+    border-color: transparent;
+}
+
+.pomodoro-session-count {
+    font-size: 12px;
+    color: #7c86b0;
+}
+
+/* Responsive */
+@media (max-width: 440px) {
+    .pomodoro-modal {
+        padding: 24px 20px;
+        border-radius: 22px;
+    }
+
+    .pomodoro-timer-wrapper {
+        width: 180px;
+        height: 180px;
+    }
+
+    .pomodoro-minutes,
+    .pomodoro-seconds {
+        font-size: 40px;
+    }
+
+    .pomodoro-modes {
+        flex-wrap: wrap;
+    }
+}
